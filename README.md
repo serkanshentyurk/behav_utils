@@ -36,13 +36,13 @@ your raw stimulus onto (the category boundary, or for continuous tasks the range
 A pinned release:
 
 ```bash
-pip install "behav_utils @ git+https://github.com/serkanshentyurk/behav_utils.git@v1.1.0"
+pip install "behav_utils @ git+https://github.com/serkanshentyurk/behav_utils.git@v1.2.0"
 ```
 
 Saving and reloading experiments uses Parquet, which needs pyarrow, the `store` extra:
 
 ```bash
-pip install "behav_utils[store] @ git+https://github.com/serkanshentyurk/behav_utils.git@v1.1.0"
+pip install "behav_utils[store] @ git+https://github.com/serkanshentyurk/behav_utils.git@v1.2.0"
 ```
 
 To work on the library, an editable checkout with the development tools: `pip install -e "<path to behav_utils>[dev]"`.
@@ -157,7 +157,7 @@ the line. See *Continuous responses* in [docs/config_guide.md](docs/config_guide
 Not yet. What the library provides now is `TrialArrays.trial_key`, an int64 identity per row (the session's hash
 above the trial number; stable across loads, unique across animals) that survives every `take`, `valid` and
 resample, and event times in seconds on each session's recording clock. Aligning pupil, imaging or spike data to
-trials through these is planned for 1.2 ([ROADMAP.md](ROADMAP.md)).
+trials through these is planned for 1.3 ([ROADMAP.md](ROADMAP.md)).
 
 ## Tests
 

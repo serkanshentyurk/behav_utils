@@ -6,7 +6,7 @@ abstract: "Config-driven loading, scoring by task, statistics, readouts, contras
 authors:
   - family-names: Shentyurk
     given-names: Serkan
-version: 1.1.0
+version: 1.2.0
 license: Apache-2.0
 repository-code: "https://github.com/serkanshentyurk/behav_utils"
 url: "https://serkanshentyurk.github.io/behav_utils/"

@@ -14,7 +14,7 @@ from behav_utils.readouts.fit import fit_psychometric
 from behav_utils.tasks import require
 
 MIN_PAIRS_PER_BIN = 10
-TrialFilter = Literal['post_correct', 'all']
+TrialFilter = Literal['post_correct', 'post_error', 'all']
 
 
 @dataclass(frozen=True)
@@ -33,7 +33,7 @@ class UpdateMatrix:
         unconditional: P(B) at the bin centres from the unconditional fit, (n_bins,).
         n_pairs: Trial pairs per previous-stimulus bin, (n_bins,).
         n_trials: Pairs entering the unconditional fit.
-        trial_filter: 'post_correct' or 'all'.
+        trial_filter: 'post_correct', 'post_error' or 'all'.
         n_sources: How many blocks were averaged into this matrix; 1 for a single fit.
         coverage: Sources per cell, (n_bins, n_bins), when averaged; else None.
         sem: SEM per cell across sources, (n_bins, n_bins), when averaged; else None.
@@ -102,7 +102,7 @@ class UpdateMatrix:
 
         Args:
             matrix: The (n_bins, n_bins) shift in P(B).
-            trial_filter: The pairs it describes, 'post_correct' or 'all'.
+            trial_filter: The pairs it describes, 'post_correct', 'post_error' or 'all'.
 
         Returns:
             An ``UpdateMatrix`` whose other fields are NaN or 0.
@@ -175,7 +175,8 @@ def compute_update_matrix(
             trials only: each trial's predecessor comes from the ``prev_*`` arrays, never from its
             neighbour in the arrays.
         n_bins: Stimulus bins on the fixed [-1, 1] grid.
-        trial_filter: 'post_correct' keeps the pairs whose previous trial was correct; 'all' keeps every
+        trial_filter: 'post_correct' keeps the pairs whose previous trial was correct; 'post_error' those whose
+            previous trial was an error (scored 0; a previous trial with no score is in neither); 'all' keeps every
             responded pair.
 
     Returns:
@@ -188,14 +189,16 @@ def compute_update_matrix(
     Source: the updating analysis of Lak et al. (2020). Each conditional curve here is a maximum-likelihood fit to single trials; the docs site lists the references.
     """
     require(arrays.task, ('binary', 'stimulus_axis'), 'compute_update_matrix')
-    if trial_filter not in ('post_correct', 'all'):
-        raise ValueError(f"trial_filter must be 'post_correct' or 'all', got {trial_filter!r}")
+    if trial_filter not in ('post_correct', 'post_error', 'all'):
+        raise ValueError(f"trial_filter must be 'post_correct', 'post_error' or 'all', got {trial_filter!r}")
     if arrays.n_trials == 0:
         return _empty(n_bins, trial_filter)
 
     base = arrays.responded & arrays.has_prev
     if trial_filter == 'post_correct':
         base &= arrays.prev_correct == 1
+    elif trial_filter == 'post_error':
+        base &= arrays.prev_correct == 0
     centres = bin_centres(n_bins)
     prev_bin = bin_index(arrays.prev_stimulus, n_bins)
 

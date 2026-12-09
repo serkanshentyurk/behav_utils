@@ -130,6 +130,6 @@ how much a result would move if they are wrong. None is a known bug; each is a p
   boundary at 0 and the ends at ±1, but means "0.3 from the boundary" is not the same raw distance on
   both sides. Fine for binning and the hard/easy split; think before interpreting `sigma` in raw units.
 - **Recordings are not aligned to trials yet.** `TrialArrays.trial_key` and the per-session recording
-  clock are the hooks; until streams arrive (planned for 1.2, [ROADMAP.md](ROADMAP.md)), per-trial
+  clock are the hooks; until streams arrive (planned for 1.3, [ROADMAP.md](ROADMAP.md)), per-trial
   binning of spikes or frames belongs in the project. Putting recordings on one clock stays the
   experimenter's job after that too.

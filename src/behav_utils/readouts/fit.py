@@ -345,7 +345,7 @@ def fit_update_matrix(
     *,
     correct: np.ndarray,
     n_bins: int = 8,
-    trial_filter: Literal['all', 'post_correct'] = 'post_correct',
+    trial_filter: Literal['all', 'post_correct', 'post_error'] = 'post_correct',
     no_response: np.ndarray | None = None,
     not_blockstart: np.ndarray | None = None,
     prev_stimuli: np.ndarray | None = None,
@@ -364,7 +364,8 @@ def fit_update_matrix(
         correct: The task's score per trial (``TrialArrays.correct``): 1 correct, 0 error,
             NaN no score. Keyword-only: the engine never decides correctness itself.
         n_bins: Number of bins for stimulus discretisation.
-        trial_filter: 'post_correct' (only after correct) or 'all'.
+        trial_filter: 'post_correct' (only after correct), 'post_error' (only after an error: the previous trial
+            scored 0; one with no score is in neither) or 'all'.
         no_response: Bool array (True = no response). Inferred from NaN if None.
         not_blockstart: Bool array (True = not start of block). Auto if None.
         prev_stimuli: The previous trial's stimulus for every trial, from the frozen, abort-aware lag-1
@@ -414,10 +415,12 @@ def fit_update_matrix(
 
         if trial_filter == 'post_correct':
             base = prev_reward & curr_responded & prev_responded
+        elif trial_filter == 'post_error':
+            base = (prev_correct == 0) & curr_responded & prev_responded
         elif trial_filter == 'all':
             base = curr_responded & prev_responded
         else:
-            raise ValueError(f"trial_filter must be 'post_correct' or 'all', got '{trial_filter}'")
+            raise ValueError(f"trial_filter must be 'post_correct', 'post_error' or 'all', got '{trial_filter}'")
     else:
         # ADJACENCY PATH: previous trial = the immediately preceding array
         # element (simulated / SBI arrays, which carry no prev_trial view).
@@ -441,10 +444,13 @@ def fit_update_matrix(
         if trial_filter == 'post_correct':
             prev_correct = rewards[:-1] == 1
             base = prev_correct & curr_responded & prev_responded & is_not_blockstart
+        elif trial_filter == 'post_error':
+            prev_error = rewards[:-1] == 0
+            base = prev_error & curr_responded & prev_responded & is_not_blockstart
         elif trial_filter == 'all':
             base = curr_responded & prev_responded & is_not_blockstart
         else:
-            raise ValueError(f"trial_filter must be 'post_correct' or 'all', got '{trial_filter}'")
+            raise ValueError(f"trial_filter must be 'post_correct', 'post_error' or 'all', got '{trial_filter}'")
 
     total_stimuli = curr_stim[base]
     total_choices = curr_choice[base]

@@ -2,6 +2,19 @@
 
 Plans for later releases are in [ROADMAP.md](ROADMAP.md).
 
+## 1.2.0 — 2026-12-09
+
+Additive: every existing call gives the same values as 1.1.0.
+
+- The update matrix takes `trial_filter='post_error'` (`fit_update_matrix`, `compute_update_matrix`,
+  `UpdateMatrix`): the pairs whose previous trial was an error, scored 0 by the task. A previous trial with no
+  score is in neither `'post_correct'` nor `'post_error'`, so the two split the scored pairs of `'all'`. After an
+  error the previous choice and the previous category are on opposite sides, which is where an agent that repeats
+  its choices and one that learns the category part ways. Errors are a minority of trials and rare after easy
+  stimuli, so expect fewer pairs per column and more NaN columns than after correct trials (the minimum per column
+  is still 10). `resample_update_matrix` still draws post-correct pairs, so it is not for post-error matrices.
+- Streams move from 1.2 to 1.3 in the roadmap, the README and the contributor notes.
+
 ## 1.1.0 — 2026-11-15
 
 One change moves numbers: the session-unit intervals of `compute_delta_stat`. Everything else gives the same values
