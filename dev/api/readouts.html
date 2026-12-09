@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>behav_utils.readouts &#8212; behav_utils 1.1.0</title>
+    <title>behav_utils.readouts &#8212; behav_utils 1.2.0</title>
   
   
   
@@ -26,24 +26,24 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=fc837d61"></script>
+    <script src="../_static/documentation_options.js?v=6efca38a"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'api/readouts';</script>
     <script>
-        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://serkanshentyurk.github.io/behav_utils/versions.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'dev';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
@@ -57,7 +57,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.1" />
+  <meta name="docsearch:version" content="1.2" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -125,7 +125,7 @@
   
   
   
-    <p class="title logo__title">behav_utils 1.1.0</p>
+    <p class="title logo__title">behav_utils 1.2.0</p>
   
 </a></div>
     
@@ -606,7 +606,8 @@ trial’s stimulus shift the current psychometric curve?</p>
 <li><p><strong>correct</strong> (<em>ndarray</em>) – The task’s score per trial (<code class="docutils literal notranslate"><span class="pre">TrialArrays.correct</span></code>): 1 correct, 0 error,
 NaN no score. Keyword-only: the engine never decides correctness itself.</p></li>
 <li><p><strong>n_bins</strong> (<em>int</em>) – Number of bins for stimulus discretisation.</p></li>
-<li><p><strong>trial_filter</strong> (<em>Literal</em><em>[</em><em>'all'</em><em>, </em><em>'post_correct'</em><em>]</em>) – ‘post_correct’ (only after correct) or ‘all’.</p></li>
+<li><p><strong>trial_filter</strong> (<em>Literal</em><em>[</em><em>'all'</em><em>, </em><em>'post_correct'</em><em>, </em><em>'post_error'</em><em>]</em>) – ‘post_correct’ (only after correct), ‘post_error’ (only after an error: the previous trial
+scored 0; one with no score is in neither) or ‘all’.</p></li>
 <li><p><strong>no_response</strong> (<em>ndarray</em><em> | </em><em>None</em>) – Bool array (True = no response). Inferred from NaN if None.</p></li>
 <li><p><strong>not_blockstart</strong> (<em>ndarray</em><em> | </em><em>None</em>) – Bool array (True = not start of block). Auto if None.</p></li>
 <li><p><strong>prev_stimuli</strong> (<em>ndarray</em><em> | </em><em>None</em>) – The previous trial’s stimulus for every trial, from the frozen, abort-aware lag-1
@@ -689,7 +690,7 @@ evaluated at the bin centres. NaN columns had fewer than
 <li><p><strong>unconditional</strong> (<em>numpy.ndarray</em>) – P(B) at the bin centres from the unconditional fit, (n_bins,).</p></li>
 <li><p><strong>n_pairs</strong> (<em>numpy.ndarray</em>) – Trial pairs per previous-stimulus bin, (n_bins,).</p></li>
 <li><p><strong>n_trials</strong> (<em>int</em>) – Pairs entering the unconditional fit.</p></li>
-<li><p><strong>trial_filter</strong> (<em>str</em>) – ‘post_correct’ or ‘all’.</p></li>
+<li><p><strong>trial_filter</strong> (<em>str</em>) – ‘post_correct’, ‘post_error’ or ‘all’.</p></li>
 <li><p><strong>n_sources</strong> (<em>int</em>) – How many blocks were averaged into this matrix; 1 for a single fit.</p></li>
 <li><p><strong>coverage</strong> (<em>numpy.ndarray</em><em> | </em><em>None</em>) – Sources per cell, (n_bins, n_bins), when averaged; else None.</p></li>
 <li><p><strong>sem</strong> (<em>numpy.ndarray</em><em> | </em><em>None</em>) – SEM per cell across sources, (n_bins, n_bins), when averaged; else None.</p></li>
@@ -746,7 +747,7 @@ evaluated at the bin centres. NaN columns had fewer than
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>matrix</strong> – The (n_bins, n_bins) shift in P(B).</p></li>
-<li><p><strong>trial_filter</strong> (<em>str</em>) – The pairs it describes, ‘post_correct’ or ‘all’.</p></li>
+<li><p><strong>trial_filter</strong> (<em>str</em>) – The pairs it describes, ‘post_correct’, ‘post_error’ or ‘all’.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -793,7 +794,8 @@ fewer than <code class="docutils literal notranslate"><span class="pre">min_sour
 trials only: each trial’s predecessor comes from the <code class="docutils literal notranslate"><span class="pre">prev_*</span></code> arrays, never from its
 neighbour in the arrays.</p></li>
 <li><p><strong>n_bins</strong> (<em>int</em>) – Stimulus bins on the fixed [-1, 1] grid.</p></li>
-<li><p><strong>trial_filter</strong> (<em>Literal</em><em>[</em><em>'post_correct'</em><em>, </em><em>'all'</em><em>]</em>) – ‘post_correct’ keeps the pairs whose previous trial was correct; ‘all’ keeps every
+<li><p><strong>trial_filter</strong> (<em>Literal</em><em>[</em><em>'post_correct'</em><em>, </em><em>'post_error'</em><em>, </em><em>'all'</em><em>]</em>) – ‘post_correct’ keeps the pairs whose previous trial was correct; ‘post_error’ those whose
+previous trial was an error (scored 0; a previous trial with no score is in neither); ‘all’ keeps every
 responded pair.</p></li>
 </ul>
 </dd>
@@ -1431,8 +1433,8 @@ the mean of what remains per bin of the difference.</p>
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -1465,7 +1467,7 @@ the mean of what remains per bin of the difference.</p>
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>
