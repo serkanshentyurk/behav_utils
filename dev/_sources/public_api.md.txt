@@ -60,6 +60,7 @@ by their members, because Python 3.11 and later versions print both differently.
 - `find_blocks(sessions, *, min_block_trials=0)` · *top level* — Maximal runs of consecutive sessions sharing ``session.distribution``.
 - `find_switches(sessions, *, min_block_trials=0)` · *top level* — Boundaries between consecutive qualifying blocks.
 - `get_arrays(trials, session=None)` — Extract trial arrays from a TrialData object — a pure projection.
+- `get_preset(name, config=None)` — Look up a named session filter preset, as ``select_sessions`` does.
 - `is_empty_csv(path)` — True for a file with nothing in it, not even a header (a run stopped before writing anything).
 - `list_presets()` · *top level* — Return {name: description} for all registered presets.
 - `load_animal(animal_dir, config, *, strict=True)` — Load one animal folder with the csv_folders reader: every sub-directory is a session folder.

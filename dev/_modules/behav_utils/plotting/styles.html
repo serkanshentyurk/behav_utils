@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>behav_utils.plotting.styles &#8212; behav_utils 1.2.1</title>
+    <title>behav_utils.plotting.styles &#8212; behav_utils 1.3.0</title>
   
   
   
@@ -37,7 +37,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../../_static/documentation_options.js?v=ca842793"></script>
+    <script src="../../../_static/documentation_options.js?v=1f29e9d3"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = '_modules/behav_utils/plotting/styles';</script>
@@ -54,7 +54,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.2" />
+  <meta name="docsearch:version" content="1.3" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -122,7 +122,7 @@
   
   
   
-    <p class="title logo__title">behav_utils 1.2.1</p>
+    <p class="title logo__title">behav_utils 1.3.0</p>
   
 </a></div>
     
@@ -479,6 +479,8 @@
 <span class="sd">        plot_psychometric_curve(curve, ax=ax, color=PALETTE[i], label=label)</span>
 <span class="sd">"""</span>
 
+<span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+
 <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.colors</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">mcolors</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
 
@@ -502,27 +504,36 @@
 <span class="p">]</span>
 
 <span class="c1"># ── Named colours (semantic use) ─────────────────────────────────────</span>
-<span class="n">COLOURS</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="c1"># Models</span>
-    <span class="s1">'BE'</span><span class="p">:</span> <span class="s1">'#4682B4'</span><span class="p">,</span>
-    <span class="s1">'SC'</span><span class="p">:</span> <span class="s1">'#FF8C00'</span><span class="p">,</span>
+<span class="c1"># One project's names, in COLOURS until 1.2: they give their colour with a DeprecationWarning, and go in 2.0.</span>
+<span class="n">_OLD_COLOURS</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s1">'BE'</span><span class="p">:</span> <span class="s1">'#4682B4'</span><span class="p">,</span> <span class="s1">'SC'</span><span class="p">:</span> <span class="s1">'#FF8C00'</span><span class="p">,</span>
+    <span class="s1">'naive'</span><span class="p">:</span> <span class="s1">'#E74C3C'</span><span class="p">,</span> <span class="s1">'expert'</span><span class="p">:</span> <span class="s1">'#2ECC71'</span><span class="p">,</span> <span class="s1">'post_shift'</span><span class="p">:</span> <span class="s1">'#F39C12'</span><span class="p">,</span> <span class="s1">'re_adapted'</span><span class="p">:</span> <span class="s1">'#3498DB'</span><span class="p">,</span>
+    <span class="s1">'inference'</span><span class="p">:</span> <span class="s1">'#3498DB'</span><span class="p">,</span> <span class="s1">'updating'</span><span class="p">:</span> <span class="s1">'#E74C3C'</span><span class="p">,</span> <span class="s1">'unknown'</span><span class="p">:</span> <span class="s1">'#95A5A6'</span><span class="p">,</span>
+    <span class="s1">'distribution_shift'</span><span class="p">:</span> <span class="s1">'#4682B4'</span><span class="p">,</span> <span class="s1">'rule_flip'</span><span class="p">:</span> <span class="s1">'#FF8C00'</span><span class="p">,</span> <span class="s1">'range_change'</span><span class="p">:</span> <span class="s1">'#2ECC71'</span><span class="p">,</span>
+<span class="p">}</span>
 
-    <span class="c1"># Learning phases</span>
-    <span class="s1">'naive'</span><span class="p">:</span>       <span class="s1">'#E74C3C'</span><span class="p">,</span>
-    <span class="s1">'expert'</span><span class="p">:</span>      <span class="s1">'#2ECC71'</span><span class="p">,</span>
-    <span class="s1">'post_shift'</span><span class="p">:</span>  <span class="s1">'#F39C12'</span><span class="p">,</span>
-    <span class="s1">'re_adapted'</span><span class="p">:</span>  <span class="s1">'#3498DB'</span><span class="p">,</span>
 
-    <span class="c1"># SLDS states</span>
-    <span class="s1">'inference'</span><span class="p">:</span>  <span class="s1">'#3498DB'</span><span class="p">,</span>
-    <span class="s1">'updating'</span><span class="p">:</span>   <span class="s1">'#E74C3C'</span><span class="p">,</span>
-    <span class="s1">'unknown'</span><span class="p">:</span>    <span class="s1">'#95A5A6'</span><span class="p">,</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">_Colours</span><span class="p">(</span><span class="nb">dict</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The colour of each role; ``_OLD_COLOURS`` are still found, but neither listed nor counted."""</span>
 
-    <span class="c1"># Manipulation types</span>
-    <span class="s1">'distribution_shift'</span><span class="p">:</span> <span class="s1">'#4682B4'</span><span class="p">,</span>
-    <span class="s1">'rule_flip'</span><span class="p">:</span>          <span class="s1">'#FF8C00'</span><span class="p">,</span>
-    <span class="s1">'range_change'</span><span class="p">:</span>       <span class="s1">'#2ECC71'</span><span class="p">,</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_old</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
+        <span class="n">colour</span> <span class="o">=</span> <span class="n">_OLD_COLOURS</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
+        <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="sa">f</span><span class="s2">"COLOURS[</span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2">] is one project's colour and leaves behav_utils in 2.0: write </span><span class="si">{</span><span class="n">colour</span><span class="si">!r}</span><span class="s2">, "</span>
+                      <span class="s1">'or keep your own dict of colours'</span><span class="p">,</span> <span class="ne">DeprecationWarning</span><span class="p">,</span> <span class="n">stacklevel</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">colour</span>
 
+    <span class="k">def</span><span class="w"> </span><span class="fm">__missing__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">_OLD_COLOURS</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_old</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">KeyError</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">get</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span> <span class="ow">and</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">_OLD_COLOURS</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_old</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+        <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">default</span><span class="p">)</span>
+
+
+<span class="n">COLOURS</span> <span class="o">=</span> <span class="n">_Colours</span><span class="p">({</span>
     <span class="c1"># Trial outcomes</span>
     <span class="s1">'correct'</span><span class="p">:</span>     <span class="s1">'#2ECC71'</span><span class="p">,</span>
     <span class="s1">'error'</span><span class="p">:</span>       <span class="s1">'#E74C3C'</span><span class="p">,</span>
@@ -532,7 +543,7 @@
     <span class="s1">'mean_line'</span><span class="p">:</span>  <span class="s1">'#2C3E50'</span><span class="p">,</span>
     <span class="s1">'sem_fill'</span><span class="p">:</span>   <span class="s1">'#2C3E50'</span><span class="p">,</span>
     <span class="s1">'default'</span><span class="p">:</span>    <span class="s1">'#4682B4'</span><span class="p">,</span>
-<span class="p">}</span>
+<span class="p">})</span>
 
 <span class="c1"># =============================================================================</span>
 <span class="c1"># COLOURMAPS</span>
@@ -607,9 +618,7 @@
 <span class="sd">    """</span>
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">index_or_name</span><span class="p">,</span> <span class="nb">int</span><span class="p">):</span>
         <span class="k">return</span> <span class="n">PALETTE</span><span class="p">[</span><span class="n">index_or_name</span> <span class="o">%</span> <span class="nb">len</span><span class="p">(</span><span class="n">PALETTE</span><span class="p">)]</span>
-    <span class="k">if</span> <span class="n">index_or_name</span> <span class="ow">in</span> <span class="n">COLOURS</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">COLOURS</span><span class="p">[</span><span class="n">index_or_name</span><span class="p">]</span>
-    <span class="k">return</span> <span class="n">index_or_name</span>  <span class="c1"># passthrough hex/named colour</span></div>
+    <span class="k">return</span> <span class="n">COLOURS</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">index_or_name</span><span class="p">,</span> <span class="n">index_or_name</span><span class="p">)</span>  <span class="c1"># a colour itself comes back unchanged</span></div>
 
 </pre></div>
 

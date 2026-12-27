@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>behav_utils.data &#8212; behav_utils 1.2.1</title>
+    <title>behav_utils.data &#8212; behav_utils 1.3.0</title>
   
   
   
@@ -38,7 +38,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=ca842793"></script>
+    <script src="../_static/documentation_options.js?v=1f29e9d3"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'api/data';</script>
@@ -57,7 +57,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.2" />
+  <meta name="docsearch:version" content="1.3" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -125,7 +125,7 @@
   
   
   
-    <p class="title logo__title">behav_utils 1.2.1</p>
+    <p class="title logo__title">behav_utils 1.3.0</p>
   
 </a></div>
     
@@ -1773,6 +1773,29 @@ Applied before the positional steps.</p></li>
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="behav_utils.data.get_preset">
+<span class="sig-prename descclassname"><span class="pre">behav_utils.data.</span></span><span class="sig-name descname"><span class="pre">get_preset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/behav_utils/data/ops/selection.html#get_preset"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#behav_utils.data.get_preset" title="Link to this definition">#</a></dt>
+<dd><p>Look up a named session filter preset, as <code class="docutils literal notranslate"><span class="pre">select_sessions</span></code> does.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<em>str</em>) – The preset’s name, e.g. ‘expert’.</p></li>
+<li><p><strong>config</strong> (<em>Any</em><em> | </em><em>None</em>) – The <code class="docutils literal notranslate"><span class="pre">ProjectConfig</span></code> whose <code class="docutils literal notranslate"><span class="pre">session_presets</span></code> come first; None for the registered ones alone.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The filter.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>KeyError</strong> – <code class="docutils literal notranslate"><span class="pre">name</span></code> is neither in <code class="docutils literal notranslate"><span class="pre">config</span></code> nor registered.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#behav_utils.data.SessionFilter" title="behav_utils.data.ops.selection.SessionFilter"><em>SessionFilter</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="behav_utils.data.list_presets">
 <span class="sig-prename descclassname"><span class="pre">behav_utils.data.</span></span><span class="sig-name descname"><span class="pre">list_presets</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/behav_utils/data/ops/selection.html#list_presets"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#behav_utils.data.list_presets" title="Link to this definition">#</a></dt>
 <dd><p>Return {name: description} for all registered presets.</p>
@@ -2474,6 +2497,7 @@ Filter it and pass it to <code class="docutils literal notranslate"><span class=
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#behav_utils.data.register_preset"><code class="docutils literal notranslate"><span class="pre">register_preset()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#behav_utils.data.get_preset"><code class="docutils literal notranslate"><span class="pre">get_preset()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#behav_utils.data.list_presets"><code class="docutils literal notranslate"><span class="pre">list_presets()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#behav_utils.data.register_presets_from_config"><code class="docutils literal notranslate"><span class="pre">register_presets_from_config()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#behav_utils.data.preset_from_spec"><code class="docutils literal notranslate"><span class="pre">preset_from_spec()</span></code></a></li>
